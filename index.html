@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keyword" content="gerador de senhas">
+    <link rel="stylesheet" href="./assets/style/app-pwd-styles.css">
+    <script src="./assets/js/app-pwd-logic.js" defer></script>
+    <title>Gerador de Senha SENAI-SP</title>
+</head>
+<body>
+    <!--container principal que envolve toda a aplicação do APP gerador de senha-->
+    <main class = "app-pw">
+
+        <!--cabeçalho dinamico que exibe data/hora atual e mensagem de boas-vindas -->
+        <header class="app-pw__header">
+
+            <!--colocar a data e a hota -->
+            <span class="app-pw__datetime"></span>
+
+            <!--colocar o texto de bem vindo -->
+            <span class="app-pw__welcome"></span>
+
+        </header>
+
+
+        <!--Seção principal que contem todos os elementos interativos do APP gerador de senha-->
+        <section class="app-pw__main">
+
+            <!--logo do gerador de senha-->
+            <img class ="app-pwd__logo" src="./assets/img/logo-senai-sp.png" alt="Logo SENAI SP">
+
+            <!--container de entrada que agrupa o controle deslizante e opções de senha-->
+            <div class="app-pw__input">
+
+                <!--exibição do tamanho selecionado da senha-->
+                <span class="app-pw__text">Gerador de Senhas: <span class="app-pw__size"></span>caracteres</span>
+
+                <!--controle deslizante para selecionar o tamanho da senha-->
+                <input class="app-pw__slider" type="range" min="8" max="16" value="8" />
+
+                <!--Grupo de opções para personalização da senha-->
+                <div class="app-pw__options">
+
+                    <label class="app-pwd__options" name="uppercase-label">
+                        <input type="checkbox" class="app-pwd__checkbox uppercase--check" name="uppercase" checked />
+                        Letras maiúscolas (A-Z)
+                    </label>
+
+                    <label class="app-pw__option" name="lowercase-label">
+                        <input type="checkbox" class="app-pwd__checkbox lowercase-check" name="lowercase" checked />
+                        Letras minúsculas (a-z)
+                    </label>
+
+                    <!--Opção para incluir número-->
+                    <label class="app-pw__options" name="numbers-label">
+                        <input type="checkbox" class="app-pwd__checkbox numbers-check" name="numbers" checked />
+                        Números (0-9)
+                    </label>
+
+
+                    <!-- Opção para incluir caracteres especiais -->
+                    <label class="app-pwd__option" name="special-label">
+                        <input type="checkbox" class="app-pwd_checkbox special-check" name="special" checked />
+                        Caracteres especiais (!@#$%&*)
+                    </label>
+
+                </div>
+                
+                <!-- Container para os botões -->
+                <div class="app-pwd__button-container">
+                    <button class="app-pwd__button">Gerar Nova Senha</button>
+                    <button class="app-pwd__button app_pwd__button--clear">Limpar</button>
+                </div>
+
+
+                </div>
+
+            </div>
+
+            <!--container que exibe a senha gerada e permite copia-->
+            <div class="app-pw__result hide">
+
+                <span class="app-pw__title">Sua nova senha foi gerada!</span>
+
+                <span class="app-pw__output"></span>
+
+                <span class="app-pw__tooltip">Clique na senha para copiar.</span>
+            </div>
+
+            <!--container que mantem o historico das ultimas senhas geradas-->
+            <div class="app-pw__hitory">
+
+                <h2 class="app-pw__history-title">Últimas senhas geradas:</h2>
+
+                <ul class="app-pw__hitory-list"></ul>
+
+            </div>
+
+        </section>
+        
+
+    </main>
+</body>
+</html>
