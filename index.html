@@ -10,50 +10,50 @@
 </head>
 <body>
     <!--container principal que envolve toda a aplicação do APP gerador de senha-->
-    <main class = "app-pw">
+    <main class = "app-pwd">
 
         <!--cabeçalho dinamico que exibe data/hora atual e mensagem de boas-vindas -->
-        <header class="app-pw__header">
+        <header class="app-pwd__header">
 
             <!--colocar a data e a hota -->
-            <span class="app-pw__datetime"></span>
+            <span class="app-pwd__datetime"></span>
 
             <!--colocar o texto de bem vindo -->
-            <span class="app-pw__welcome"></span>
+            <span class="app-pwd__welcome"></span>
 
         </header>
 
 
         <!--Seção principal que contem todos os elementos interativos do APP gerador de senha-->
-        <section class="app-pw__main">
+        <section class="app-pwd__main">
 
             <!--logo do gerador de senha-->
             <img class ="app-pwd__logo" src="./assets/img/logo-senai-sp.png" alt="Logo SENAI SP">
 
             <!--container de entrada que agrupa o controle deslizante e opções de senha-->
-            <div class="app-pw__input">
+            <div class="app-pwd__input">
 
                 <!--exibição do tamanho selecionado da senha-->
-                <span class="app-pw__text">Gerador de Senhas: <span class="app-pw__size"></span>caracteres</span>
+                <span class="app-pwd__text">Gerador de Senhas: <span class="app-pwd__size"></span>caracteres</span>
 
                 <!--controle deslizante para selecionar o tamanho da senha-->
-                <input class="app-pw__slider" type="range" min="8" max="16" value="8" />
+                <input class="app-pwd__slider" type="range" min="8" max="16" value="8" />
 
                 <!--Grupo de opções para personalização da senha-->
-                <div class="app-pw__options">
+                <div class="app-pwd__options">
 
                     <label class="app-pwd__options" name="uppercase-label">
                         <input type="checkbox" class="app-pwd__checkbox uppercase--check" name="uppercase" checked />
                         Letras maiúscolas (A-Z)
                     </label>
 
-                    <label class="app-pw__option" name="lowercase-label">
+                    <label class="app-pwd__option" name="lowercase-label">
                         <input type="checkbox" class="app-pwd__checkbox lowercase-check" name="lowercase" checked />
                         Letras minúsculas (a-z)
                     </label>
 
                     <!--Opção para incluir número-->
-                    <label class="app-pw__options" name="numbers-label">
+                    <label class="app-pwd__options" name="numbers-label">
                         <input type="checkbox" class="app-pwd__checkbox numbers-check" name="numbers" checked />
                         Números (0-9)
                     </label>
@@ -72,28 +72,26 @@
                     <button class="app-pwd__button">Gerar Nova Senha</button>
                     <button class="app-pwd__button app_pwd__button--clear">Limpar</button>
                 </div>
-
-
                 </div>
 
             </div>
 
             <!--container que exibe a senha gerada e permite copia-->
-            <div class="app-pw__result hide">
+            <div class="app-pwd__result hide">
 
-                <span class="app-pw__title">Sua nova senha foi gerada!</span>
+                <span class="app-pwd__title">Sua nova senha foi gerada!</span>
 
-                <span class="app-pw__output"></span>
+                <span class="app-pwd__output"></span>
 
-                <span class="app-pw__tooltip">Clique na senha para copiar.</span>
+                <span class="app-pwd__tooltip">Clique na senha para copiar.</span>
             </div>
 
             <!--container que mantem o historico das ultimas senhas geradas-->
-            <div class="app-pw__hitory">
+            <div class="app-pwd__hitory">
 
-                <h2 class="app-pw__history-title">Últimas senhas geradas:</h2>
+                <h2 class="app-pwd__history-title">Últimas senhas geradas:</h2>
 
-                <ul class="app-pw__hitory-list"></ul>
+                <ul class="app-pwd__hitory-list"></ul>
 
             </div>
 

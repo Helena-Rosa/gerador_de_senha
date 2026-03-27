@@ -65,7 +65,7 @@ const formatarDataHora = () => {
     'Quarta',
     'Quinta',
     'Sexta',
-    'Sabado',
+    'Sabado'
   ];
 
   //*Obtem o dia da semana */
@@ -76,56 +76,92 @@ const formatarDataHora = () => {
   const mes = (agora.getMonth() + 1).toString().padStart(2, '0');
   const ano = agora.getFullYear();
   /**
-   * Horacom
-   */
-
+   * Hora com numero (para lógica, se necessario na futuro )
+    aqui usamos apena formatação */
 
   const hora = agora.getHours().toString().padStart(2, '0');
   const minuto = agora.getMinutes().toString().padStart(2, '0');
   const segundo = agora.getSeconds().toString().padStart(2, '0');
 
-
-return `${diaSemana}, ${dia}/${mes}/${ano} ${hora}:${minuto}:${segundo}`;
+  /** Retorna apenas a data e hora (sem saudação) */
+  return `${diaSemana}, ${dia}/${mes}/${ano} ${hora}:${minuto}:${segundo}`;
 
   
 };
 
-/** Cria um objeto com a data e hora atual */
-
-
-/** Array com os nomes dos dias da semana */
-
-/** Obtém o dia da semana */
-
-
-/** Dados da data */
-
-
-/**
- * Hora como número (para lógica, se necessário no futuro)
- * Aqui usamos apenas para formatação
- */
-
-
-/** Retorna apenas a data e hora (sem saudação) */
-
-
-
 /* Função que atualiza o cabeçalho com a saudação e a data/hora atual */
+const atualizarHeader = () => {
+  welcomeElement.textContent = `${getSaudacao()}!`;
+  datetimeElement.textContent = formatarDataHora();
+
+};
+
 
 /* Atualizar header a cada segundo */
+setInterval(atualizarHeader, 1000); // um mile segundo equivale a um segundo 
 
 
 /* Inicializar header */
+atualizarHeader();
 
 
 /* Exibe inicialmente o valor do slider*/
+sizePassword.textContent = sliderElement.value
 
 
 /* Atualiza o valor exibido do tamanho da senha conforme o slider é movimentado */
+sliderElement.addEventListener('input', (e) => {
+  sizePassword.textContent = e.target.value;
+});
 
 
 /* Função principal para gerar a senha */
+const generatePassword = () => {
+
+};
+
+/* função para copiara senha gerada para a area de tranferencia*/
+const copyPassword = () => {
+  alert('Senha copiada com sucesso!'); // exibe um alerta de sucesso
+  navigator.clipboard.writeText(novaSenha); // copia a senha usando o API Clipboard
+
+};
+
+
+/* adicionar os event Listeners para os evenetos de clique*/
+buttonElement.addEventListener('click', generatePassword); // gera nova senha 
+containerPassword.addEventListener('click', copyPassword); // copia a senha 
+
+
+/*função para limpar os dados e esconder os containers */
+const clearData = () => {
+  // limpa o historico da senha
+  historicoSenha = [];
+  novaSenha = '';
+
+  /*esconder os container*/
+  containerPassword.classList.add('hide');
+  const historico = document.querySelector('.app-pwd__history');
+  if (historico) {
+    historico.style.display = 'none';
+
+  }
+  /* reseta os checkboxes pra o estado inicial (marcados)*/
+  document.querySelector('.uppercase-check').checked = true;
+  document.querySelector('.lowercase-check').checked = true;
+  document.querySelector('.numbers-check').checked = true;
+  document.querySelector('.spacial-check').checked = true;
+
+  /*reseta o slider para o valor inicial*/
+
+  sliderElement.value = 8;
+  sliderPassword.textContent = '8';
+
+
+};
+
+/* adiciona o event listener para o botão de limpar*/
+clearButton.addEventListener('click', clearData)
 
 // String que armazenará todos os caracteres possíveis para a senha
 
