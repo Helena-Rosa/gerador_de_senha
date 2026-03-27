@@ -116,9 +116,7 @@ sliderElement.addEventListener('input', (e) => {
 
 
 /* Função principal para gerar a senha */
-const generatePassword = () => {
 
-};
 
 /* função para copiara senha gerada para a area de tranferencia*/
 const copyPassword = () => {
@@ -150,12 +148,12 @@ const clearData = () => {
   document.querySelector('.uppercase-check').checked = true;
   document.querySelector('.lowercase-check').checked = true;
   document.querySelector('.numbers-check').checked = true;
-  document.querySelector('.spacial-check').checked = true;
+  document.querySelector('.special-check').checked = true;
 
   /*reseta o slider para o valor inicial*/
 
   sliderElement.value = 8;
-  sliderPassword.textContent = '8';
+  sizePassword.textContent = '8';
 
 
 };
@@ -163,82 +161,134 @@ const clearData = () => {
 /* adiciona o event listener para o botão de limpar*/
 clearButton.addEventListener('click', clearData)
 
-// String que armazenará todos os caracteres possíveis para a senha
+
+// função principal para gerar a senha
+const generatePassword = () => {
+  let selectedCharset = ''; //string que armazenara todos os caracteres possiveis para a senha
+
 
   /* Obter os checkboxes selecionados */
+  const  uppercaseChecked= document.querySelector('.uppercase-check').checked;
+  const  lowercaseChecked= document.querySelector('.lowercase-check').checked;
+  const  numbersChecked= document.querySelector('.numbers-check').checked;
+  const  specialChecked= document.querySelector('.special-check').checked;
 
-
-
-
+  
   /* Construir o charset baseado nas opções selecionadas */
- 
+  if (uppercaseChecked) selectedCharset += charset.uppercase;
+  if (lowercaseChecked) selectedCharset += charset.lowercase;
+  if (numbersChecked) selectedCharset += charset.numbers;
+  if (specialChecked) selectedCharset += charset.special;
 
-  /* Se nenhuma opção estiver selecionada, selecionar todas */
  
+  /* Se nenhuma opção estiver selecionada, selecionar todas */
+
+  if (!selectedCharset) {
+    selectedCharset = Object.values(charset).join('');
+    console.log(selectedCharset);
+    document.querySelector('.uppercase-check').checked = true;
+    document.querySelector('.lowercase-check').checked = true;
+    document.querySelector('.numbers-check').checked = true;
+    document.querySelector('.special-check').checked = true;
+  
+
+  }
+}
 
   // Inicializa uma string vazia para armazenar a senha gerada
- 
-
+  let pass = '';
 
   /* Loop que itera pelo número de caracteres definido no slider
  Usa o operador de incremento (++) para aumentar o contador */
 
-  
+ for (let i = 0; i < sliderElement.value; ++ item){
+
     /* Adiciona um caractere aleatório à senha:
     1. Math.random() gera um número decimal entre 0 e 1
     2. Multiplicado pelo comprimento do charset para obter um índice válido
     3. Math.floor() arredonda para baixo para obter um índice inteiro
     4. charAt() retorna o caractere na posição do índice calculado */
 
+  }
+
   
+  pass += selectedCharset.charAt(Math.floor(Math.random()*selectedCharset.length));
+  
+
+  // console.log(Object.values(charsets).join(''));
+  // console.log(selectdCharset.charAt(3));
+
   /* Remove a classe 'hide' para exibir o container da senha */
-  
-
-  /* Insere a senha gerada no elemento HTML */
-
+  containerPassword.classList.remove('hide');
  
+  /* Insere a senha gerada no elemento HTML */
+  password.textContent = pass;
+
   /*  Armazena a senha atual na variável global para uso posterior (ex: copiar) */
-  
+  novaSenha = pass;
+
   /* Gerenciamento do histórico de senhas:
   unshift() adiciona a nova senha no início do array */
- 
+  historicoSenhas.unshift(pass);
 
   /*  Limita o histórico a 3 senhas:
   Se o array tiver mais de 3 itens, pop() remove o último */
- 
+  if (historicoSenhas.length > 3){
+    historicoSenhas.pop();
+  }
+
   /* Atualizar a lista de histórico na interface: */
- 
+  const historico = document.querySelector('.app-pwd__history');
+  if (historico){
     /* Remover a classe 'hide' para exibir o histórico */
-    
+    historico.style.display = 'block';
 
     /* Cria elementos <li> para cada senha no histórico:
     1. map() transforma cada senha em um elemento HTML
     2. join('') concatena todos os elementos em uma única string */
 
-  
+    historico.querySelector('.app-pwd__history-list').innerHTML = historicoSenhas
+      .map(senha => `<li class="app-pwd__history-item">${senha}</li>`)
+      .join('');
+  };
+
+
 
 /* Função para copiar a senha gerada para a área de transferência */
-
-  // Exibe um alerta de sucesso
- // Copia a senha usando a API Clipboard
-
+const copyPassword = () =>{
+ alert('Senha copiada com sucesso!'); // Exibe um alerta de sucesso
+ navigator.clipboard.writeText(novaSenha); // Copia a senha usando a API Clipboard
+};
+ 
 
 /* Adicionar os event listeners para os eventos de clique */
- // Gera nova senha
-  // Copia a senha
+ buttonElement.addEventListener('click', generatePassword);  // Gera nova senha
+ containerPassword.addEventListener('click', copyPassword); // Copia a senha
+
 
 /* Função para limpar os dados e esconder os containers */
-
+const clearData = () =>{
   // Limpa o histórico de senhas
- 
+  historicoSenhas = [];
+  novaSenha = '';
 
   /* Esconder os containers */
- 
+  containerPassword.classList.add('hide');
+  const historico = document.querySelector('.app-pwd__history');
+  if (historico){
+    historico.style.display = 'none';
+  };
 
   /* Reseta os checkboxes para o estado inicial (marcados) */
-
+  document.querySelector('.uppercase-check').checked = true;
+  document.querySelector('.lowercase-check').checked = true;
+  document.querySelector('.numbers-check').checked = true;
+  document.querySelector('.special-check').checked = true;
 
   /* Reseta o slider para o valor inicial */
-  
+  sliderElement.value = 8;
+  sizePassword.textContent = '8';
+};
 
 /* Adiciona o event listener para o botão de limpar */
+clearButton.addEventListener('click', clearData);
